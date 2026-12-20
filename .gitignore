@@ -1,0 +1,10 @@
+/target
+/snapshots
+*.log
+.DS_Store
+Thumbs.db
+Cargo.lock
+apps/control-center/node_modules
+apps/control-center/dist
+dist-release/
+substrata.toml

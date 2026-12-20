@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Segoe UI Variable", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+}
+
+:root,
+:root[data-theme="oled"] {
+  --bg-shell: #07080b;
+  --bg-rail: #0b0d13;
+  --bg-panel: #0e1118;
+  --bg-elevated: #141923;
+  --bg-well: #090b10;
+  --bg-hover: rgba(255, 255, 255, 0.055);
+  --bg-active: rgba(45, 212, 191, 0.12);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text-primary: #f2f5fa;
+  --text-secondary: #98a2b3;
+  --text-muted: #646f82;
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-fg: #041513;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --warn: #f59e0b;
+  --danger: #f43f5e;
+  --ok: #22c55e;
+  --shell-blur: 0px;
+  --shell-radius: 12px;
+  color-scheme: dark;
+}
+
+:root[data-theme="glass"] {
+  --bg-shell: rgba(10, 14, 22, 0.58);
+  --bg-rail: rgba(8, 11, 18, 0.46);
+  --bg-panel: rgba(15, 21, 32, 0.56);
+  --bg-elevated: rgba(22, 30, 46, 0.68);
+  --bg-well: rgba(6, 10, 16, 0.50);
+  --bg-hover: rgba(255, 255, 255, 0.08);
+  --bg-active: rgba(56, 189, 248, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b9ab0;
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-fg: #04131e;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --warn: #fbbf24;
+  --danger: #fb7185;
+  --ok: #34d399;
+  --shell-blur: 22px;
+  --shell-radius: 12px;
+  color-scheme: dark;
+}
+
+:root[data-theme="slate"] {
+  --bg-shell: #12161f;
+  --bg-rail: #161b26;
+  --bg-panel: #1a212e;
+  --bg-elevated: #222b3b;
+  --bg-well: #10141c;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(56, 189, 248, 0.14);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.26);
+  --text-primary: #edf2f7;
+  --text-secondary: #a0aec0;
+  --text-muted: #6b7a90;
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --accent-fg: #04131e;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --warn: #fb923c;
+  --danger: #f87171;
+  --ok: #4ade80;
+  --shell-blur: 0px;
+  --shell-radius: 12px;
+  color-scheme: dark;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-shell {
+  background: var(--bg-shell);
+  backdrop-filter: blur(var(--shell-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--shell-blur)) saturate(140%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--shell-radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.studio-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.studio-well {
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+/* Custom studio scrollbar */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Tactile studio range slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 2px solid var(--bg-panel);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].studio-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+input[type="range"].studio-slider:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
